@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %>- SplitEase</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
+    <style>
+        .voice-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 70vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 20px 0;
+        }
+
+        .voice-btn {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid white;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .voice-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .voice-btn.listening {
+            background: rgba(255, 255, 255, 0.5);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 20px rgba(255, 255, 255, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+            }
+        }
+
+        .response-container {
+            margin-top: 30px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .response-item {
+            background: white;
+            color: #333;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .response-item.user {
+            border-left-color: #28a745;
+        }
+
+        .response-item.ai {
+            border-left-color: #667eea;
+        }
+
+        .response-item.error {
+            border-left-color: #dc3545;
+        }
+
+        .ai-title {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .ai-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+
+        .command-history {
+            margin-top: 30px;
+        }
+
+        .transcript-display {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            min-height: 60px;
+            border: 2px dashed white;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/dashboard">
+                <i class="bi bi-wallet2"></i> Split Expense Tracker
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/dashboard">Dashboard</a>
+                <a class="nav-link" href="/expenses">Expenses</a>
+                <a class="nav-link" href="/groups">Groups</a>
+                <a class="nav-link" href="/logout">Logout (<%= user.username %>)</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="voice-container">
+            <div class="ai-title">🤖 AI Assistant</div>
+            <div class="ai-subtitle">Voice-Powered Financial Management</div>
+            
+            <div class="transcript-display" id="transcript">
+                <i class="bi bi-mic"></i> Click the microphone to start speaking...
+            </div>
+
+            <button id="voiceBtn" class="voice-btn" title="Click to speak">
+                <i class="bi bi-mic-fill"></i>
+            </button>
+
+            <div class="status-badge" id="statusBadge">
+                <span id="statusText">Ready</span>
+            </div>
+
+            <div class="response-container" id="responseContainer"></div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0">Command Examples</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Expense Management</h6>
+                        <ul>
+                            <li>"Add 500 rupees for groceries"</li>
+                            <li>"Add income of 50000"</li>
+                            <li>"Log an expense of 200 for books"</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Group Management</h6>
+                        <ul>
+                            <li>"Create a group called Trip"</li>
+                            <li>"Create group Party with Alice and Bob"</li>
+                            <li>"Add shared expense of 3000 in Trip group"</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Speech Recognition Setup
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const recognition = new SpeechRecognition();
+        const voiceBtn = document.getElementById('voiceBtn');
+        const transcript = document.getElementById('transcript');
+        const responseContainer = document.getElementById('responseContainer');
+        const statusText = document.getElementById('statusText');
+        const statusBadge = document.getElementById('statusBadge');
+
+        let isListening = false;
+        let finalTranscript = '';
+
+        recognition.continuous = false;
+        recognition.interimResults = true;
+        recognition.lang = 'en-US';
+
+        recognition.onstart = () => {
+            isListening = true;
+            voiceBtn.classList.add('listening');
+            statusText.textContent = 'Listening...';
+            transcript.innerHTML = '<i class="bi bi-mic"></i> Listening...';
+            finalTranscript = '';
+        };
+
+        recognition.onresult = (event) => {
+            let interimTranscript = '';
+            
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+                const transcriptSegment = event.results[i][0].transcript;
+                
+                if (event.results[i].isFinal) {
+                    finalTranscript += transcriptSegment + ' ';
+                } else {
+                    interimTranscript += transcriptSegment;
+                }
+            }
+            
+            transcript.textContent = finalTranscript + interimTranscript;
+        };
+
+        recognition.onend = () => {
+            isListening = false;
+            voiceBtn.classList.remove('listening');
+            statusText.textContent = 'Processing...';
+            
+            if (finalTranscript.trim()) {
+                processCommand(finalTranscript.trim());
+            } else {
+                statusText.textContent = 'Ready';
+            }
+        };
+
+        recognition.onerror = (event) => {
+            statusText.textContent = `Error: ${event.error}`;
+            voiceBtn.classList.remove('listening');
+            transcript.innerHTML = `<i class="bi bi-exclamation-triangle"></i> Error: ${event.error}`;
+        };
+
+        voiceBtn.addEventListener('click', () => {
+            if (isListening) {
+                recognition.stop();
+            } else {
+                recognition.start();
+            }
+        });
+
+        async function processCommand(command) {
+            try {
+                // Display user command
+                addResponse(command, 'user');
+                statusText.textContent = 'Processing...';
+
+                const response = await fetch('/api/ai/process-command', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ command })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    addResponse(`✅ ${data.message}`, 'ai');
+                    // Speak response aloud
+                    speakResponse(`${data.message}`);
+                } else {
+                    addResponse(`❌ ${data.error || data.message || 'Command failed'}`, 'error');
+                    speakResponse(data.error || data.message || 'Command failed');
+                }
+
+                statusText.textContent = 'Ready';
+            } catch (error) {
+                console.error('Error:', error);
+                addResponse(`❌ Error: ${error.message}`, 'error');
+                statusText.textContent = 'Ready';
+            }
+        }
+
+        function addResponse(message, type) {
+            const responseItem = document.createElement('div');
+            responseItem.className = `response-item ${type}`;
+            responseItem.textContent = message;
+            responseContainer.appendChild(responseItem);
+            responseContainer.scrollTop = responseContainer.scrollHeight;
+        }
+
+        function speakResponse(message) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(message);
+                utterance.rate = 1;
+                utterance.pitch = 1;
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Keyboard shortcut to activate voice
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && e.target === document.body) {
+                e.preventDefault();
+                voiceBtn.click();
+            }
+        });
+    </script>
+</body>
+</html>

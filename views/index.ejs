@@ -1,0 +1,576 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %>- SplitEase</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        .feature-card {
+            transition: transform 0.3s;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+<div class="hero-section">
+    <div class="container">
+        <div class="text-center mb-4">
+            <span style="font-size: 4rem;">💰</span>
+            <h1 class="display-4 fw-bold mt-3">SplitEase</h1>
+        </div>
+        <p class="lead fs-4">Smart expense tracking and bill splitting made simple</p>
+        <div class="mt-4">
+            <a class="btn btn-light btn-lg me-3" href="/register">
+                <i class="bi bi-person-plus"></i> Get Started Free
+            </a>
+            <a class="btn btn-outline-light btn-lg" href="/login">
+                <i class="bi bi-box-arrow-in-right"></i> Login
+            </a>
+        </div>
+    </div>
+</div>
+
+    <div class="container my-5">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center p-4">
+                        <i class="bi bi-cash-stack display-4 text-primary mb-3"></i>
+                        <h4>Track Expenses</h4>
+                        <p>Monitor your income and expenses with easy categorization and reporting.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center p-4">
+                        <i class="bi bi-people display-4 text-success mb-3"></i>
+                        <h4>Split Bills</h4>
+                        <p>Easily split expenses with friends and track who owes what.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center p-4">
+                        <i class="bi bi-graph-up display-4 text-info mb-3"></i>
+                        <h4>Budget Planning</h4>
+                        <p>Set budgets and get alerts to stay on track with your finances.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2024 Split Expense Tracker. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SplitEase - Smart Expense Tracking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .feature-card {
+            transition: all 0.3s ease;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 15px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .feature-card.active {
+            border: 3px solid #667eea;
+            transform: scale(1.02);
+        }
+        .feature-content {
+            display: none;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+        .feature-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .btn-get-started {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        .btn-get-started:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        .demo-image {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        .feature-list li i {
+            color: #28a745;
+            margin-right: 10px;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 60px 0;
+            }
+            .display-4 {
+                font-size: 2.5rem;
+            }
+            .btn-get-started {
+                padding: 12px 30px;
+                font-size: 1.1rem;
+            }
+            .feature-icon {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-section {
+                padding: 40px 0;
+            }
+            .display-4 {
+                font-size: 2rem;
+            }
+            .lead {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="container">
+            <div class="text-center mb-4">
+                <span style="font-size: 4rem;">💰</span>
+                <h1 class="display-4 fw-bold mt-3">SplitEase</h1>
+            </div>
+            <p class="lead fs-4 mb-4">Smart expense tracking and bill splitting made simple</p>
+            <div class="mt-4">
+                <a class="btn btn-light btn-lg me-3 btn-get-started" href="/register">
+                    <i class="bi bi-person-plus"></i> Get Started Free
+                </a>
+                <a class="btn btn-outline-light btn-lg" href="/login">
+                    <i class="bi bi-box-arrow-in-right"></i> Login
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Features Section -->
+    <div class="container my-5 py-5">
+        <div class="text-center mb-5">
+            <h2 class="section-title">How SplitEase Works</h2>
+            <p class="lead text-muted">Click on any feature to learn more</p>
+        </div>
+
+        <!-- Feature Cards Row 1 -->
+        <div class="row g-4">
+            <!-- Split Expenses Card -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card feature-card" onclick="showFeature('splitExpenses')">
+                    <div class="card-body text-center p-4">
+                        <i class="bi bi-cash-stack feature-icon text-primary"></i>
+                        <h4 class="text-primary">Split Expenses</h4>
+                        <p class="text-muted">Track and split expenses with friends easily</p>
+                        <small class="text-primary">Click to learn more →</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Split Bills Card -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card feature-card" onclick="showFeature('splitBills')">
+                    <div class="card-body text-center p-4">
+                        <i class="bi bi-people feature-icon text-success"></i>
+                        <h4 class="text-success">Split Bills</h4>
+                        <p class="text-muted">Divide bills among friends and track debts</p>
+                        <small class="text-success">Click to learn more →</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Budget Planning Card -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card feature-card" onclick="showFeature('budgetPlanning')">
+                    <div class="card-body text-center p-4">
+                        <i class="bi bi-graph-up feature-icon text-info"></i>
+                        <h4 class="text-info">Budget Planning</h4>
+                        <p class="text-muted">Set budgets and track your spending</p>
+                        <small class="text-info">Click to learn more →</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature Cards Row 2 -->
+        <div class="row g-4 mt-2">
+            <!-- Notifications Card -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card feature-card" onclick="showFeature('notifications')">
+                    <div class="card-body text-center p-4">
+                        <i class="bi bi-bell feature-icon text-warning"></i>
+                        <h4 class="text-warning">Smart Notifications</h4>
+                        <p class="text-muted">Get alerts for bills and settlements</p>
+                        <small class="text-warning">Click to learn more →</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WhatsApp Integration Card -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card feature-card" onclick="showFeature('whatsapp')">
+                    <div class="card-body text-center p-4">
+                        <i class="bi bi-whatsapp feature-icon text-success"></i>
+                        <h4 class="text-success">WhatsApp Integration</h4>
+                        <p class="text-muted">Settle debts directly via WhatsApp</p>
+                        <small class="text-success">Click to learn more →</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Group Management Card -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card feature-card" onclick="showFeature('groups')">
+                    <div class="card-body text-center p-4">
+                        <i class="bi bi-collection feature-icon text-danger"></i>
+                        <h4 class="text-danger">Group Management</h4>
+                        <p class="text-muted">Create groups for trips and events</p>
+                        <small class="text-danger">Click to learn more →</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature Content Area -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <!-- Split Expenses Content -->
+                <div id="splitExpensesContent" class="feature-content">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6">
+                            <h3 class="text-primary mb-4">Split Expenses Smartly</h3>
+                            <p class="lead">Easily track and split expenses with friends, roommates, or family members.</p>
+                            <ul class="feature-list">
+                                <li><i class="bi bi-check-circle"></i> Add expenses with descriptions and categories</li>
+                                <li><i class="bi bi-check-circle"></i> Split equally or custom amounts</li>
+                                <li><i class="bi bi-check-circle"></i> Track who paid and who owes</li>
+                                <li><i class="bi bi-check-circle"></i> View expense history and reports</li>
+                                <li><i class="bi bi-check-circle"></i> Export data for personal records</li>
+                            </ul>
+                            <div class="mt-4">
+                                <a href="/register" class="btn btn-primary">Start Splitting Expenses</a>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 text-center">
+                            <div class="demo-placeholder bg-light rounded p-4">
+                                <i class="bi bi-cash-stack display-1 text-primary"></i>
+                                <p class="mt-3 text-muted">Visual expense splitting interface</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Split Bills Content -->
+                <div id="splitBillsContent" class="feature-content">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6">
+                            <h3 class="text-success mb-4">Split Bills with Friends</h3>
+                            <p class="lead">Never argue about bills again. Split restaurant bills, rent, utilities, and more.</p>
+                            <ul class="feature-list">
+                                <li><i class="bi bi-check-circle"></i> Split bills equally or by percentage</li>
+                                <li><i class="bi bi-check-circle"></i> Add multiple participants</li>
+                                <li><i class="bi bi-check-circle"></i> Automatic debt calculations</li>
+                                <li><i class="bi bi-check-circle"></i> Settlement suggestions</li>
+                                <li><i class="bi bi-check-circle"></i> Payment history tracking</li>
+                            </ul>
+                            <div class="mt-4">
+                                <a href="/register" class="btn btn-success">Start Splitting Bills</a>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 text-center">
+                            <div class="demo-placeholder bg-light rounded p-4">
+                                <i class="bi bi-receipt display-1 text-success"></i>
+                                <p class="mt-3 text-muted">Bill splitting and debt tracking</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Budget Planning Content -->
+                <div id="budgetPlanningContent" class="feature-content">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6">
+                            <h3 class="text-info mb-4">Smart Budget Planning</h3>
+                            <p class="lead">Take control of your finances with intelligent budget planning and tracking.</p>
+                            <ul class="feature-list">
+                                <li><i class="bi bi-check-circle"></i> Set monthly budgets by category</li>
+                                <li><i class="bi bi-check-circle"></i> Track spending against budgets</li>
+                                <li><i class="bi bi-check-circle"></i> Get alerts when approaching limits</li>
+                                <li><i class="bi bi-check-circle"></i> Visual spending analytics</li>
+                                <li><i class="bi bi-check-circle"></i> Savings goals tracking</li>
+                            </ul>
+                            <div class="mt-4">
+                                <a href="/register" class="btn btn-info text-white">Start Budget Planning</a>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 text-center">
+                            <div class="demo-placeholder bg-light rounded p-4">
+                                <i class="bi bi-pie-chart display-1 text-info"></i>
+                                <p class="mt-3 text-muted">Budget analytics and charts</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications Content -->
+                <div id="notificationsContent" class="feature-content">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6">
+                            <h3 class="text-warning mb-4">Smart Notifications</h3>
+                            <p class="lead">Stay on top of your finances with timely alerts and reminders.</p>
+                            <ul class="feature-list">
+                                <li><i class="bi bi-check-circle"></i> Bill due date reminders</li>
+                                <li><i class="bi bi-check-circle"></i> Debt settlement notifications</li>
+                                <li><i class="bi bi-check-circle"></i> Budget limit warnings</li>
+                                <li><i class="bi bi-check-circle"></i> Group expense updates</li>
+                                <li><i class="bi bi-check-circle"></i> Monthly spending summaries</li>
+                            </ul>
+                            <div class="mt-4">
+                                <a href="/register" class="btn btn-warning text-white">Enable Notifications</a>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 text-center">
+                            <div class="demo-placeholder bg-light rounded p-4">
+                                <i class="bi bi-bell display-1 text-warning"></i>
+                                <p class="mt-3 text-muted">Smart alert system</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WhatsApp Integration Content -->
+                <div id="whatsappContent" class="feature-content">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6">
+                            <h3 class="text-success mb-4">WhatsApp Integration</h3>
+                            <p class="lead">Settle debts quickly and easily with direct WhatsApp integration.</p>
+                            <ul class="feature-list">
+                                <li><i class="bi bi-check-circle"></i> One-click WhatsApp settlement</li>
+                                <li><i class="bi bi-check-circle"></i> Pre-filled payment messages</li>
+                                <li><i class="bi bi-check-circle"></i> Group expense sharing</li>
+                                <li><i class="bi bi-check-circle"></i> Payment confirmation tracking</li>
+                                <li><i class="bi bi-check-circle"></i> Secure and private</li>
+                            </ul>
+                            <div class="mt-4">
+                                <a href="/register" class="btn btn-success">Connect WhatsApp</a>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 text-center">
+                            <div class="demo-placeholder bg-light rounded p-4">
+                                <i class="bi bi-phone display-1 text-success"></i>
+                                <p class="mt-3 text-muted">Direct WhatsApp integration</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Group Management Content -->
+                <div id="groupsContent" class="feature-content">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6">
+                            <h3 class="text-danger mb-4">Group Management</h3>
+                            <p class="lead">Perfect for trips, dinners, and shared expenses with multiple people.</p>
+                            <ul class="feature-list">
+                                <li><i class="bi bi-check-circle"></i> Create groups for events</li>
+                                <li><i class="bi bi-check-circle"></i> Add multiple members</li>
+                                <li><i class="bi bi-check-circle"></i> Track group expenses</li>
+                                <li><i class="bi bi-check-circle"></i> Automatic balance calculations</li>
+                                <li><i class="bi bi-check-circle"></i> Group analytics and reports</li>
+                            </ul>
+                            <div class="mt-4">
+                                <a href="/register" class="btn btn-danger">Create Your First Group</a>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 text-center">
+                            <div class="demo-placeholder bg-light rounded p-4">
+                                <i class="bi bi-people display-1 text-danger"></i>
+                                <p class="mt-3 text-muted">Group expense management</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Advertisement Section -->
+    <div class="container my-5 py-4">
+        <div class="ad-banner" style="background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%); border-radius: 15px; padding: 40px; position: relative; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,0.1);">
+            <!-- Pseudo Ad Content -->
+            <div style="position: relative; z-index: 2;">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <span style="background: rgba(255,255,255,0.3); color: white; padding: 5px 15px; border-radius: 25px; font-size: 0.85rem; font-weight: bold;">💡 SPONSORED</span>
+                        <h3 style="color: white; margin-top: 15px; font-weight: bold; font-size: 2rem;">Upgrade to SplitEase Premium</h3>
+                        <p style="color: rgba(255,255,255,0.95); font-size: 1.1rem; margin: 15px 0;">Get exclusive features like advanced analytics, unlimited groups, and priority support. Start your free trial today!</p>
+                        <div style="margin-top: 20px;">
+                            <a href="#" class="btn btn-light btn-lg" style="padding: 12px 35px; font-weight: bold;">
+                                <i class="bi bi-star-fill"></i> Try Premium Free
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 text-center d-none d-lg-block">
+                        <div style="font-size: 5rem; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));">🎁</div>
+                        <p style="color: white; margin-top: 10px; font-size: 0.95rem;">Limited Time Offer</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Decorative Background Elements -->
+            <div style="position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: rgba(255,255,255,0.05); border-radius: 50%; z-index: 1;"></div>
+            <div style="position: absolute; bottom: -30px; left: -30px; width: 150px; height: 150px; background: rgba(255,255,255,0.05); border-radius: 50%; z-index: 1;"></div>
+        </div>
+    </div>
+
+    <!-- Final Call to Action -->
+    <div class="bg-primary text-white py-5">
+        <div class="container text-center">
+            <h3 class="mb-3">Ready to simplify your finances?</h3>
+            <p class="lead mb-4">Join thousands of users who trust SplitEase for their expense management</p>
+            <a class="btn btn-light btn-lg" href="/register">
+                <i class="bi bi-lightning-charge"></i> Start Your Free Account Now
+            </a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentFeature = null;
+        
+        function showFeature(featureId) {
+            // Hide all feature contents
+            const allContents = document.querySelectorAll('.feature-content');
+            allContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all cards
+            const allCards = document.querySelectorAll('.feature-card');
+            allCards.forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            // If clicking the same feature, close it
+            if (currentFeature === featureId) {
+                currentFeature = null;
+                return;
+            }
+            
+            // Show selected feature content
+            const content = document.getElementById(featureId + 'Content');
+            if (content) {
+                content.classList.add('active');
+                currentFeature = featureId;
+                
+                // Add active class to clicked card
+                const cards = document.querySelectorAll('.feature-card');
+                cards.forEach(card => {
+                    if (card.onclick && card.onclick.toString().includes(featureId)) {
+                        card.classList.add('active');
+                    }
+                });
+                
+                // Scroll to feature content smoothly
+                content.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+        
+        // Show first feature by default
+        document.addEventListener('DOMContentLoaded', function() {
+            showFeature('splitExpenses');
+        });
+        
+        // Mobile menu toggle for better responsiveness
+        function toggleMobileMenu() {
+            const navbar = document.getElementById('navbarNav');
+            navbar.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>
